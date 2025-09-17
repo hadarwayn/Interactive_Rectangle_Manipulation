@@ -1,0 +1,151 @@
+# Product Requirements Document (PRD)
+## Interactive Rectangle Manipulation Tool with NumPy
+
+### 1. Product Overview
+
+**Product Name**: Interactive Rectangle Manipulation Tool  
+**Purpose**: A Python application that allows users to define, visualize, and manipulate rectangles using NumPy vectors with real-time code generation and interactive transformations.
+
+**Target Users**: Students, educators, and developers learning computational geometry, NumPy operations, and 2D transformations.
+
+### 2. Core Features
+
+#### 2.1 User Interface Layout
+The application consists of three main panels:
+- **Panel 1**: Coordinate System Axis (Visualization Panel)
+- **Panel 2**: Settings Panel (Controls)  
+- **Panel 3**: Python Code Display Panel (Live Code Generation)
+
+#### 2.2 Rectangle Definition
+**Input Method**: User defines rectangle by specifying 3 points (X,Y coordinates)
+**Output**: Application automatically calculates the 4th point to complete the rectangle
+**Data Structure**: Rectangle represented as 4 NumPy vectors defining the vertices
+
+#### 2.3 Visual Properties
+**Default Appearance**: Green fill color
+**Color Options**: 10-color template selection including:
+- Green (default), Red, Blue, Yellow, Orange, Purple, Pink, Cyan, Magenta, Gray
+
+#### 2.4 Transformation Operations
+
+##### 2.4.1 Translation (Move)
+- **Input Fields**: Delta X and Delta Y (default: 0,0)
+- **Action Button**: "Move Rectangle" 
+- **Behavior**: Translates all 4 vectors by specified deltas
+
+##### 2.4.2 Scaling
+- **Input Field**: Scale percentage (default: 100%)
+- **Scale Center**: Coordinate system origin (0,0)
+- **Action Button**: "Scale Rectangle"
+- **Examples**: 200% = twice bigger, 50% = half size
+
+##### 2.4.3 Rotation
+- **Rotation Center Options**:
+  - Coordinate system root (0,0) - default
+  - Any of the 4 rectangle vertices (selectable)
+- **Rotation Parameters**:
+  - Angle step per frame (default: 5 degrees)
+  - Frame interval (default: 50 milliseconds)
+- **Control Buttons**:
+  - "Rotate Rectangle" (starts animation)
+  - "Stop Rotate" (stops animation, disabled when not rotating)
+
+### 3. Technical Specifications
+
+#### 3.1 Technology Stack
+- **Primary Language**: Python
+- **Core Library**: NumPy for vector operations
+- **GUI Framework**: [To be determined - Tkinter/PyQt/Streamlit]
+- **Visualization**: Matplotlib or similar plotting library
+
+#### 3.2 Data Structures
+```python
+# Rectangle representation
+rectangle_vectors = np.array([[x1, y1], [x2, y2], [x3, y3], [x4, y4]])
+```
+
+#### 3.3 Core Mathematical Operations
+- **3-Point to 4-Point Conversion**: Calculate 4th vertex from 3 given points
+- **Translation**: Vector addition for movement
+- **Scaling**: Matrix multiplication for size changes  
+- **Rotation**: Rotation matrix application around specified pivot point
+
+### 4. User Interface Specifications
+
+#### 4.1 Panel 1: Coordinate System Axis
+- **Type**: Interactive plotting area
+- **Features**:
+  - Grid display with axis labels
+  - Real-time rectangle visualization
+  - Dynamic updates during transformations
+  - Animation display for rotation
+
+#### 4.2 Panel 2: Settings Panel
+**Rectangle Definition Section**:
+- 3 input fields for point coordinates: (X1,Y1), (X2,Y2), (X3,Y3)
+- Color selection dropdown/buttons (10 options)
+
+**Transformation Controls**:
+- Translation: Delta X field, Delta Y field, "Move Rectangle" button
+- Scaling: Percentage field (numeric input), "Scale Rectangle" button  
+- Rotation: 
+  - Pivot point selector (dropdown: Origin, Vertex1, Vertex2, Vertex3, Vertex4)
+  - Angle step field (degrees)
+  - Frame interval field (milliseconds)
+  - "Rotate Rectangle" button
+  - "Stop Rotate" button (conditional enable/disable)
+
+#### 4.3 Panel 3: Python Code Display
+- **Type**: Read-only text area or code editor
+- **Content**: Auto-generated NumPy code reflecting current rectangle state and operations
+- **Updates**: Real-time synchronization with settings panel changes
+
+### 5. Functional Requirements
+
+#### 5.1 Rectangle Creation
+- **FR-1**: User inputs 3 points, system calculates 4th point to form valid rectangle
+- **FR-2**: System validates input points can form a rectangle
+- **FR-3**: Rectangle vertices stored as NumPy array
+
+#### 5.2 Visualization
+- **FR-4**: Real-time display of rectangle in coordinate system
+- **FR-5**: Visual feedback for all transformations
+- **FR-6**: Grid and axis labels for spatial reference
+
+#### 5.3 Transformations
+- **FR-7**: Translation moves rectangle by user-specified delta values
+- **FR-8**: Scaling resizes rectangle around origin by percentage factor
+- **FR-9**: Rotation animates rectangle around selectable pivot point
+- **FR-10**: Rotation parameters (angle step, timing) are user-configurable
+
+#### 5.4 Code Generation
+- **FR-11**: Python/NumPy code automatically updates with each operation
+- **FR-12**: Generated code should be executable and demonstrate the mathematical operations
+
+### 6. Non-Functional Requirements
+
+#### 6.1 Performance
+- **NFR-1**: UI responsiveness < 100ms for setting changes
+- **NFR-2**: Smooth rotation animation at specified frame rates
+- **NFR-3**: Real-time code generation without noticeable delay
+
+#### 6.1 Usability  
+- **NFR-4**: Intuitive interface requiring minimal learning curve
+- **NFR-5**: Clear visual feedback for all operations
+- **NFR-6**: Error handling for invalid inputs
+
+### 7. User Workflow
+
+1. **Setup**: User inputs 3 points to define rectangle
+2. **Customization**: User selects color from template
+3. **Transformation**: User configures and applies move, scale, or rotation operations
+4. **Observation**: User observes visual changes and generated code
+5. **Iteration**: User modifies parameters and repeats operations
+
+### 8. Success Criteria
+
+- Users can successfully create rectangles from 3 input points
+- All transformation operations work as specified
+- Generated Python code accurately represents the mathematical operations
+- Rotation animation runs smoothly with user-controlled parameters
+- Interface provides clear visual feedback for all operations
