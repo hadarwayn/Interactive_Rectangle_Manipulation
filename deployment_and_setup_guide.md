@@ -1,329 +1,214 @@
-# Interactive Rectangle Manipulation Tool - WSL Deployment Guide
+Interactive Rectangle Manipulation Tool — Deployment & Setup (WSL)
 
-This guide will help you set up and run the Interactive Rectangle Manipulation Tool in Windows Subsystem for Linux (WSL).
+This guide shows how to set up and run the app on Windows Subsystem for Linux (WSL) with the fewest moving parts. It covers both Windows 11 (WSLg) and a fallback for Windows 10 (VcXsrv). Everything is done from your WSL terminal.
 
-## Prerequisites
-
-Make sure you have WSL installed on your Windows system and you're working in the specified directory.
-
-## Step-by-Step Setup Instructions
-
-### Step 1: Navigate to the Project Directory
-
-Open your WSL terminal and navigate to your project directory:
-
-```bash
+0) Where to run these commands
 cd /mnt/c/2025AIDEV/Exercise4-NumPy-Interactive_Rectangle_Manipulation
-```
 
-**Explanation**: This command changes your current directory to the specified path where you want to deploy the application.
 
-### Step 2: Create the Project Structure
+This is your project folder.
 
-Create all the necessary directories for the project:
+1) Create the expected project layout
 
-```bash
+If you already have the files, you can skip to step 2. Otherwise:
+
 mkdir -p src/core src/gui
-```
 
-**Explanation**: The `-p` flag creates parent directories if they don't exist. This creates the folder structure for our modular Python application.
 
-### Step 3: Create Python Files
+Files that should exist now:
 
-You need to create the following files with their respective content. For each file, use a text editor like `nano` or `vim`, or create them in Windows and ensure they're saved in the correct location.
+main.py
+requirements.txt
+src/
+  __init__.py
+  core/
+    __init__.py
+    rectangle_math.py
+    code_generator.py
+  gui/
+    __init__.py
+    main_window.py
+    visualization_panel.py
+    settings_panel.py
+    code_panel.py
+    scrollable_frame.py
 
-#### Create main.py (Main entry point):
-```bash
-nano main.py
-```
-**Explanation**: This opens the nano text editor to create the main.py file. Copy and paste the main.py content from the artifacts above, then save with `Ctrl+X`, then `Y`, then `Enter`.
 
-#### Create all other Python files in their respective directories:
+Note the extra file src/gui/scrollable_frame.py (used to make the Settings panel scrollable so Move/Scale/Rotate are always reachable).
 
-**For src/core/rectangle_math.py:**
-```bash
-nano src/core/rectangle_math.py
-```
-Copy the rectangle_math.py content from above.
-
-**For src/core/code_generator.py:**
-```bash
-nano src/core/code_generator.py
-```
-Copy the code_generator.py content from above.
-
-**For src/gui/visualization_panel.py:**
-```bash
-nano src/gui/visualization_panel.py
-```
-Copy the visualization_panel.py content from above.
-
-**For src/gui/settings_panel.py:**
-```bash
-nano src/gui/settings_panel.py
-```
-Copy the settings_panel.py content from above.
-
-**For src/gui/code_panel.py:**
-```bash
-nano src/gui/code_panel.py
-```
-Copy the code_panel.py content from above.
-
-**For src/gui/main_window.py:**
-```bash
-nano src/gui/main_window.py
-```
-Copy the main_window.py content from above.
-
-#### Create __init__.py files:
-
-**For src/__init__.py:**
-```bash
-nano src/__init__.py
-```
-Add the first section of the __init__.py content from above.
-
-**For src/core/__init__.py:**
-```bash
-nano src/core/__init__.py
-```
-Add the core section of the __init__.py content from above.
-
-**For src/gui/__init__.py:**
-```bash
-nano src/gui/__init__.py
-```
-Add the GUI section of the __init__.py content from above.
-
-#### Create requirements.txt:
-```bash
-nano requirements.txt
-```
-Copy the requirements.txt content from above.
-
-### Step 4: Verify File Structure
-
-Check that all files are created correctly:
-
-```bash
-find . -name "*.py" -o -name "*.txt" | sort
-```
-
-**Explanation**: This command finds all Python files and text files in the current directory and subdirectories, then sorts them alphabetically. You should see all the files listed.
-
-Expected output:
-```
-./main.py
-./requirements.txt
-./src/__init__.py
-./src/core/__init__.py
-./src/core/code_generator.py
-./src/core/rectangle_math.py
-./src/gui/__init__.py
-./src/gui/code_panel.py
-./src/gui/main_window.py
-./src/gui/settings_panel.py
-./src/gui/visualization_panel.py
-```
-
-### Step 5: Update System Packages
-
-Update your WSL system packages:
-
-```bash
+2) System packages (once per machine)
 sudo apt update && sudo apt upgrade -y
-```
+sudo apt install -y python3 python3-venv python3-pip python3-tk \
+                    python3-dev build-essential libfreetype6-dev libpng-dev
 
-**Explanation**: This updates the package list and upgrades installed packages to their latest versions. The `-y` flag automatically answers "yes" to prompts.
 
-### Step 6: Install Python and Required System Packages
+python3-tk is required for the Tkinter GUI.
 
-Install Python 3 and pip if not already installed:
+libfreetype6-dev and libpng-dev are for Matplotlib.
 
-```bash
-sudo apt install python3 python3-pip python3-venv python3-tk -y
-```
-
-**Explanation**: 
-- `python3`: Python interpreter
-- `python3-pip`: Package installer for Python
-- `python3-venv`: Virtual environment module
-- `python3-tk`: Tkinter GUI toolkit (required for the application GUI)
-
-### Step 7: Install Additional System Dependencies
-
-Install system dependencies for matplotlib:
-
-```bash
-sudo apt install python3-dev build-essential libfreetype6-dev libpng-dev -y
-```
-
-**Explanation**: These are system libraries required by matplotlib for proper functioning, especially for font rendering and image processing.
-
-### Step 8: Create and Activate Virtual Environment
-
-Create a Python virtual environment:
-
-```bash
+3) Virtual environment (recommended)
 python3 -m venv rectangle_env
-```
-
-**Explanation**: This creates an isolated Python environment called "rectangle_env" to avoid conflicts with system Python packages.
-
-Activate the virtual environment:
-
-```bash
 source rectangle_env/bin/activate
-```
+python3 -m pip install --upgrade pip
+python3 -m pip install -r requirements.txt
 
-**Explanation**: This activates the virtual environment. Your prompt should now show "(rectangle_env)" at the beginning, indicating the virtual environment is active.
 
-### Step 9: Upgrade pip
+Your shell prompt should show (rectangle_env) when it’s active.
 
-Upgrade pip to the latest version:
+4) Windows 11 (WSLg) — the default path
 
-```bash
-pip install --upgrade pip
-```
+You’re on Windows 11 (you updated WSL/WSLg earlier). Good news: you do not need VcXsrv and you should not set DISPLAY yourself.
 
-**Explanation**: This ensures you have the latest version of pip for better package management.
+Test GUI availability:
 
-### Step 10: Install Python Dependencies
+python3 - <<'PY'
+import tkinter as tk
+root = tk.Tk(); root.after(600, root.destroy); root.mainloop()
+PY
 
-Install required Python packages:
 
-```bash
-pip install -r requirements.txt
-```
+A tiny window should appear and close.
 
-**Explanation**: This installs all the Python packages listed in requirements.txt (numpy, matplotlib, pyperclip) in the virtual environment.
+If it works, continue.
 
-### Step 11: Set Up X11 Forwarding (Important for GUI)
+Run the app:
 
-Since you're running a GUI application in WSL, you need to set up X11 forwarding to display the GUI on Windows.
+./rectangle_env/bin/python main.py
 
-Install an X server for Windows (if not already installed). Popular options:
-- VcXsrv (recommended): Download and install from https://sourceforge.net/projects/vcxsrv/
-- Xming: Alternative X server
+5) Windows 10 (or fallback) — using VcXsrv
 
-After installing VcXsrv, start XLaunch with these settings:
-- Display number: 0
-- Start no client
-- Disable access control: ✓ (checked)
+Only use this if you’re not on Windows 11 WSLg or you prefer an X server.
 
-In WSL, set the DISPLAY environment variable:
+On Windows, start XLaunch (VcXsrv) with:
 
-```bash
-export DISPLAY=:0.0
-```
+Multiple windows
 
-**Explanation**: This tells GUI applications where to display their windows.
+Display number: 0
 
-To make this permanent, add it to your bash profile:
+Start no client
 
-```bash
-echo 'export DISPLAY=:0.0' >> ~/.bashrc
-```
+Disable access control ✓
+Allow vcxsrv.exe through Windows Firewall (Private network).
 
-### Step 12: Test the Installation
+In WSL, point DISPLAY at your Windows host (reliable gateway IP):
 
-Test that all dependencies are working:
+WINIP=$(ip route | awk '/^default/ {print $3}')
+export DISPLAY=$WINIP:0.0
+export LIBGL_ALWAYS_INDIRECT=1
 
-```bash
-python3 -c "import numpy, matplotlib, tkinter; print('All dependencies imported successfully!')"
-```
 
-**Explanation**: This runs a quick test to ensure all required modules can be imported without errors.
+Test Tk again:
 
-### Step 13: Run the Application
+python3 - <<'PY'
+import tkinter as tk
+root = tk.Tk(); root.after(600, root.destroy); root.mainloop()
+PY
 
-Finally, run the application:
 
-```bash
-python3 main.py
-```
+Run the app:
 
-**Explanation**: This starts the Interactive Rectangle Manipulation Tool. The GUI should appear on your Windows desktop.
+./rectangle_env/bin/python main.py
 
-## Troubleshooting
+6) Quick health checks
 
-### If you get "Display not found" error:
-1. Make sure VcXsrv (or your X server) is running
-2. Check the DISPLAY variable: `echo $DISPLAY`
-3. Try: `export DISPLAY=$(cat /etc/resolv.conf | grep nameserver | awk '{print $2}'):0.0`
+Confirm packages load:
 
-### If you get import errors:
-1. Make sure the virtual environment is activated: `source rectangle_env/bin/activate`
-2. Reinstall packages: `pip install -r requirements.txt`
+python3 -c "import numpy, matplotlib, tkinter; print('imports OK')"
 
-### If matplotlib has font issues:
-```bash
-sudo apt install fonts-dejavu-core
-```
 
-### To stop the application:
-- Close the GUI window, or
-- Press `Ctrl+C` in the terminal
+If NumPy is “not found”: you’re using the wrong Python. Always use the venv interpreter:
 
-### To deactivate virtual environment:
-```bash
-deactivate
-```
+./rectangle_env/bin/python -c "import numpy; print('numpy OK')"
+./rectangle_env/bin/python main.py
 
-## Running the Application Later
+7) Using the app (per PRD)
 
-When you want to run the application again:
+Rectangle Definition: enter 3 points and click Create Rectangle.
 
-1. Navigate to the project directory:
-   ```bash
-   cd /mnt/c/2025AIDEV/Exercise4-NumPy-Interactive_Rectangle_Manipulation
-   ```
+If your 3 points form a right angle at one of them, the exact rectangle is created.
 
-2. Activate the virtual environment:
-   ```bash
-   source rectangle_env/bin/activate
-   ```
+Otherwise the app auto-coerces a rectangle (keeps P1→P2 as one side and creates a perpendicular side sized by ‖P3−P1‖).
 
-3. Set display (if needed):
-   ```bash
-   export DISPLAY=:0.0
-   ```
+Appearance: choose among 10 preset colors (default: green).
 
-4. Run the application:
-   ```bash
-   python3 main.py
-   ```
+Transformations (Move / Scale / Rotate):
 
-## Project Structure Summary
+Move Rectangle: enter ΔX, ΔY and click the button.
 
-Your final project structure should look like this:
+Scale Rectangle: enter Scale % (e.g., 200) and click the button (scales about origin).
 
-```
-Exercise4-NumPy-Interactive_Rectangle_Manipulation/
-├── main.py                    # Application entry point
-├── requirements.txt           # Python dependencies
-├── rectangle_env/            # Virtual environment (created by you)
-└── src/
-    ├── __init__.py
-    ├── core/
-    │   ├── __init__.py
-    │   ├── rectangle_math.py    # Mathematical operations
-    │   └── code_generator.py    # Code generation
-    └── gui/
-        ├── __init__.py
-        ├── main_window.py       # Main application window
-        ├── visualization_panel.py  # Coordinate system display
-        ├── settings_panel.py    # User controls
-        └── code_panel.py        # Code display
-```
+Rotate Rectangle: choose Pivot (Origin or any vertex), Step (°), Interval (ms), then Rotate Rectangle / Stop Rotate.
 
-The application implements all PRD requirements:
-- 3-panel interface (visualization, settings, code)
-- Rectangle creation from 3 points
-- Color selection (10 colors)
-- Move, scale, and rotation operations
-- Real-time code generation
-- Smooth rotation animation
+Live Coordinates: P1…P4 update after every action and on each rotation frame.
 
-Enjoy using your Interactive Rectangle Manipulation Tool!
+Generated Python Code: the right-hand panel shows runnable NumPy code reflecting the current state (uses radians internally for rotation).
+
+8) Troubleshooting
+No window / “couldn’t connect to display”
+
+Windows 11 (WSLg):
+
+Make sure you did not set DISPLAY in ~/.bashrc. Remove any such lines:
+
+sed -n '/export DISPLAY/p' ~/.bashrc
+
+
+Restart WSL:
+
+# PowerShell (Admin) on Windows
+wsl --shutdown
+
+
+Then open WSL again and retry the Tk test.
+
+VcXsrv route:
+
+Ensure XLaunch is running with Disable access control ✓.
+
+Set DISPLAY using the default gateway (see step 5).
+
+Firewall/VPN can block TCP 6000; allow vcxsrv.exe, or pause VPN and retry.
+
+“No module named numpy”
+
+You’re not using the venv. Activate it and/or use the venv interpreter:
+
+source rectangle_env/bin/activate
+./rectangle_env/bin/python -c "import numpy; print('numpy OK')"
+
+“Main window crashes with messagebox during startup”
+
+If the display is not available, main.py falls back to printing the error. Start the GUI only after the Tk test succeeds.
+
+9) Run later
+cd /mnt/c/2025AIDEV/Exercise4-NumPy-Interactive_Rectangle_Manipulation
+source rectangle_env/bin/activate
+# (Windows 11 WSLg) no DISPLAY needed
+# (VcXsrv) export DISPLAY as in step 5
+./rectangle_env/bin/python main.py
+
+10) Optional: share to GitHub (WSL)
+# inside the project folder
+git init
+printf "__pycache__/\n*.pyc\nrectangle_env/\n.DS_Store\nThumbs.db\n.matplotlib/\n" > .gitignore
+git add .
+git commit -m "Initial commit: Interactive Rectangle Manipulation Tool"
+
+# with GitHub CLI:
+gh auth login
+USER=$(gh api user -q .login)
+git remote add origin https://github.com/$USER/Interactive-Rectangle-Manipulation.git
+git branch -M main
+git push -u origin main
+
+You’re done
+
+On Windows 11, the simplest recipe is:
+
+cd /mnt/c/2025AIDEV/Exercise4-NumPy-Interactive_Rectangle_Manipulation
+source rectangle_env/bin/activate
+python3 -m pip install -r requirements.txt
+./rectangle_env/bin/python main.py
+
+
+No X server, no manual DISPLAY—WSLg handles the GUI automatically.
